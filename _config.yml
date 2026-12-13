@@ -14,6 +14,12 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://pedrv.github.io"
+title: "Pedro C. Vieira"
+description: >-
+  PhD student at the University of Porto and the University of Edinburgh working on
+  geometric deep learning and uncertainty quantification.
+author: "Pedro C. Vieira"
 
 # Build settings
 markdown: kramdown
@@ -21,7 +27,9 @@ kramdown:
   math_engine: mathjax
   syntax_highlighter: rouge
 plugins:
-  - jekyll-email-protect
+  - jekyll-email-protect  # not on the GitHub Pages allow-list: it only runs in local builds
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
