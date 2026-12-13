@@ -4,7 +4,7 @@ navbar_name: "Pedro C. Vieira"
 
 positions:
 - name: PhD Student
-- name: University of Porto,
+- name: University of Porto
   # logo: /assets/images/badges/MIT_Social_circle.png  # Logo is optional
 - name: University of Edinburgh
   # logo:
@@ -12,7 +12,7 @@ positions:
 
 email: "pvieira@fc.up.pt"
 # cv_link: link-to-your-cv-file
-gscholar: OYjzIbYAAAAJ&hl  # This is an example, replace it with your own Google Scholar ID
+gscholar: OYjzIbYAAAAJ
 github: PedrV
 # twitter: your_twitter_id  # Do not include the '@' symbol
 # wechat_qrcode: /assets/images/etc/wechat.jpg
@@ -38,7 +38,7 @@ short_bio: >-
   </p>
 
   <button class="bio-toggle" onclick="toggleBio()">
-    <span class="bio-toggle-icon">></span> What led me to Machine-Learning?
+    <span class="bio-toggle-icon">></span> What led me to machine learning?
   </button>
   <div id="bio-collapsible" style="display:none;">
     <p>
@@ -80,7 +80,7 @@ education:
 experience:
 - name: "INESC-TEC -- CRACS"
   logo: /assets/images/badges/INESCTEC2.png
-  position: Research Assitant
+  position: Research Assistant
   date: Sep. 2025 - Present
 - name: DCC-FCUP
   logo: /assets/images/badges/fcup.png
