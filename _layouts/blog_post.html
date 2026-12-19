@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/posts.css' | relative_url }}">
+    {% if page.interactive %}<link rel="stylesheet" href="{{ '/assets/css/interactive.css' | relative_url }}">{% endif %}
 
     {% if page.mathjax %}
     <!-- 1. Define configuration first -->
@@ -110,5 +111,6 @@
     <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/semantic_scholar_citation_count.js' | relative_url }}"></script>
+    {% if page.interactive %}{% include interactive/assets.html %}{% endif %}
 </body>
 </html>

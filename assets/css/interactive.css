@@ -1,0 +1,101 @@
+/* Interactive figures (tinygnn widgets). Everything is scoped under .tg-widget. */
+.tg-widget {
+  --tg-surface: #ffffff;
+  --tg-surface-2: #f7f7f5;
+  --tg-text: #1f2328;
+  --tg-text-2: #52514e;
+  --tg-muted: #8a8984;
+  --tg-grid: #e9e8e4;
+  --tg-axis: #c9c8c2;
+  --tg-mlp: #eb6834;      /* categorical slot 2 (orange) */
+  --tg-gcn: #2a78d6;      /* categorical slot 1 (blue)   */
+  --tg-aqua: #1baf7a;     /* categorical slot 3 (aqua)   */
+  --tg-accent: #2a78d6;
+  position: relative;
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--tg-surface);
+  border: 1px solid var(--tg-grid);
+  border-radius: 12px;
+  color: var(--tg-text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.tg-widget * { box-sizing: border-box; }
+.tg-widget .tg-title { font-weight: 700; font-size: 1.05rem; margin: 0 0 0.15rem; }
+.tg-widget .tg-sub { color: var(--tg-text-2); font-size: 0.9rem; margin: 0 0 0.9rem; }
+
+/* controls: one row above the chart */
+.tg-widget .tg-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; align-items: flex-end; margin-bottom: 0.75rem; }
+.tg-widget .tg-field { display: flex; flex-direction: column; gap: 0.2rem; }
+.tg-widget .tg-field-label { font-size: 0.75rem; color: var(--tg-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.tg-widget .tg-seg { display: inline-flex; border: 1px solid var(--tg-axis); border-radius: 8px; overflow: hidden; }
+.tg-widget .tg-seg-btn, .tg-widget .tg-btn {
+  font: inherit; font-size: 0.85rem; line-height: 1.2; padding: 0.38rem 0.7rem; cursor: pointer;
+  background: var(--tg-surface); color: var(--tg-text); border: 0;
+}
+.tg-widget .tg-seg-btn + .tg-seg-btn { border-left: 1px solid var(--tg-axis); }
+.tg-widget .tg-seg-btn:hover, .tg-widget .tg-btn:hover { background: var(--tg-surface-2); }
+.tg-widget .tg-seg-btn.is-on { background: #e8f0fb; color: #184f95; font-weight: 600; }
+.tg-widget .tg-btn { border: 1px solid var(--tg-axis); border-radius: 8px; }
+.tg-widget .tg-btn.tg-primary { background: var(--tg-accent); border-color: var(--tg-accent); color: #fff; font-weight: 600; }
+.tg-widget .tg-btn.tg-primary:hover { background: #256abf; }
+.tg-widget .tg-btn:disabled { opacity: 0.5; cursor: default; }
+.tg-widget button:focus-visible { outline: 2px solid var(--tg-accent); outline-offset: 2px; }
+.tg-widget .tg-btn-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+/* chart */
+.tg-widget .tg-chart { position: relative; }
+.tg-widget .tg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tg-widget .tg-scroll > svg { min-width: 600px; }
+.tg-widget svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.tg-widget svg text { fill: var(--tg-text-2); font-size: 12px; }
+.tg-widget svg .tg-axis-label { fill: var(--tg-muted); font-size: 11.5px; }
+.tg-widget svg .tg-grid { stroke: var(--tg-grid); stroke-width: 1; }
+.tg-widget svg .tg-zero { stroke: var(--tg-axis); stroke-width: 1; }
+.tg-widget svg .tg-cross { stroke: var(--tg-text-2); stroke-width: 1; pointer-events: none; }
+.tg-widget .tg-status { font-size: 0.85rem; color: var(--tg-text-2); min-height: 1.3em; margin-top: 0.35rem; }
+
+/* legend */
+.tg-widget .tg-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.82rem; color: var(--tg-text-2); margin: 0.2rem 0 0.4rem; }
+.tg-widget .tg-legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+.tg-widget .tg-key-line { display: inline-block; width: 18px; border-top: 2px solid; }
+.tg-widget .tg-key-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px var(--tg-surface); }
+.tg-widget svg.tg-key-anchor { display: inline-block; flex: none; width: 16px; height: 16px; overflow: visible; }
+
+/* tooltip */
+.tg-widget .tg-tip {
+  position: absolute; z-index: 5; pointer-events: none; min-width: 150px;
+  background: var(--tg-surface); border: 1px solid var(--tg-grid); border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); padding: 0.45rem 0.6rem; font-size: 0.8rem;
+}
+.tg-widget .tg-tip-title { color: var(--tg-text-2); margin-bottom: 0.2rem; }
+.tg-widget .tg-tip-row { display: flex; justify-content: space-between; gap: 1rem; }
+.tg-widget .tg-tip-key { color: var(--tg-text-2); display: inline-flex; align-items: center; gap: 0.35rem; }
+.tg-widget .tg-tip-line { display: inline-block; width: 12px; border-top: 2px solid; }
+.tg-widget .tg-tip-val { font-weight: 700; color: var(--tg-text); font-variant-numeric: tabular-nums; }
+
+/* stat tiles */
+.tg-widget .tg-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
+.tg-widget .tg-tile { background: var(--tg-surface-2); border-radius: 10px; padding: 0.55rem 0.75rem; }
+.tg-widget .tg-tile-label { font-size: 0.78rem; color: var(--tg-text-2); }
+.tg-widget .tg-tile-value { font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
+.tg-widget .tg-tile-note { font-size: 0.75rem; color: var(--tg-muted); }
+
+/* notes and tables */
+.tg-widget .tg-note { margin-top: 0.8rem; padding: 0.6rem 0.8rem; background: var(--tg-surface-2); border-left: 3px solid var(--tg-axis); border-radius: 6px; font-size: 0.9rem; color: var(--tg-text-2); }
+.tg-widget details { margin-top: 0.8rem; font-size: 0.88rem; }
+.tg-widget summary { cursor: pointer; color: var(--tg-text-2); }
+.tg-widget table.tg-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+.tg-widget table.tg-table th, .tg-widget table.tg-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--tg-grid); text-align: right; }
+.tg-widget table.tg-table th:first-child, .tg-widget table.tg-table td:first-child { text-align: left; }
+.tg-widget table.tg-table th { color: var(--tg-text-2); font-weight: 600; }
+.tg-widget .tg-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.4rem; vertical-align: baseline; }
+
+@media (max-width: 600px) {
+  .tg-widget { padding: 0.8rem; }
+  .tg-widget .tg-seg-btn, .tg-widget .tg-btn { padding: 0.35rem 0.5rem; font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-widget * { transition: none !important; }
+}

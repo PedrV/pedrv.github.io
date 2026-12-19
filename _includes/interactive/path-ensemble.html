@@ -1,0 +1,7 @@
+{%- comment -%}
+  Live version of Figure 5 (path graph, MLP vs GCN ensembles, every term of the bound).
+  Optional: model="mlp2|gcn1|gcn2|gcn4" members="5|10|20" anchors="3|6|12|24"
+{%- endcomment -%}
+<div data-widget="path-ensemble"{% if include.model %} data-model="{{ include.model }}"{% endif %}{% if include.members %} data-members="{{ include.members }}"{% endif %}{% if include.anchors %} data-anchors="{{ include.anchors }}"{% endif %}>
+  <noscript><p class="highlight-note-posts">This interactive figure needs JavaScript. A static version is Figure 5 of the paper.</p></noscript>
+</div>
