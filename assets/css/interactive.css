@@ -92,10 +92,49 @@
 .tg-widget table.tg-table th { color: var(--tg-text-2); font-weight: 600; }
 .tg-widget .tg-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.4rem; vertical-align: baseline; }
 
+/* guided tour (de-decomposition): stepper, step card, sliders with a highlighted last change */
+.tg-widget .tg-stepper { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+.tg-widget ol.tg-steps { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.tg-widget ol.tg-steps li { margin: 0; padding: 0; }
+.tg-widget .tg-step-btn {
+  font: inherit; font-size: 0.82rem; line-height: 1.2; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.35rem; border: 1px solid var(--tg-axis); border-radius: 999px; background: var(--tg-surface); color: var(--tg-text-2);
+}
+.tg-widget .tg-step-btn:hover { background: var(--tg-surface-2); }
+.tg-widget .tg-step-num {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--tg-surface-2); color: var(--tg-text-2); font-size: 0.75rem; font-weight: 700;
+}
+.tg-widget .tg-step-btn.is-done .tg-step-num { background: #e8f0fb; color: #184f95; }
+.tg-widget .tg-step-btn.is-on { border-color: var(--tg-accent); color: var(--tg-text); font-weight: 600; }
+.tg-widget .tg-step-btn.is-on .tg-step-num { background: var(--tg-accent); color: #fff; }
+.tg-widget .tg-stepcard { border: 1px solid var(--tg-grid); border-left: 3px solid var(--tg-accent); border-radius: 8px; padding: 0.6rem 0.85rem; margin-bottom: 0.8rem; }
+.tg-widget .tg-stepcard p { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--tg-text-2); }
+.tg-widget .tg-stepcard p strong { color: var(--tg-text); }
+.tg-widget .tg-stepcard-head { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; align-items: baseline; }
+.tg-widget .tg-stepcard-title { font-weight: 700; }
+.tg-widget .tg-step-nav { justify-content: flex-end; margin-top: 0.6rem; }
+.tg-widget .tg-chip { display: inline-block; font-size: 0.8rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: #e8f0fb; color: #184f95; font-variant-numeric: tabular-nums; }
+.tg-widget .tg-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.5rem 1.2rem; }
+.tg-widget .tg-slider { padding: 0.35rem 0.5rem; margin: 0 -0.5rem; border-radius: 8px; transition: background-color 0.4s; }
+.tg-widget .tg-slider.tg-changed { background: #e8f0fb; box-shadow: inset 0 0 0 1px #b9d1f1; }
+.tg-widget .tg-slider.tg-flash { animation: tg-flash 1.2s ease-out; }
+@keyframes tg-flash { 0% { box-shadow: inset 0 0 0 2px var(--tg-accent); } 100% { box-shadow: inset 0 0 0 1px #b9d1f1; } }
+.tg-widget .tg-slider-label { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.84rem; color: var(--tg-text-2); }
+.tg-widget .tg-slider-val { font-weight: 600; color: var(--tg-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tg-widget .tg-slider input[type=range] { width: 100%; accent-color: var(--tg-accent); margin: 0.15rem 0 0; }
+.tg-widget .tg-hint { font-size: 0.75rem; color: var(--tg-muted); line-height: 1.35; }
+.tg-widget details.tg-more { margin-top: 0.4rem; }
+.tg-widget details.tg-more > .tg-sliders { margin-top: 0.4rem; }
+.tg-widget .tg-keynote { margin-top: 0.4rem; }
+.tg-widget .tg-key-bar { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
+.tg-widget .tg-key-ghost { display: inline-block; width: 0; height: 14px; border-left: 2px dashed #8a8984; margin: 0 6px; }
+.tg-widget .tg-key-x { font-weight: 700; color: var(--tg-text); }
+
 @media (max-width: 600px) {
   .tg-widget { padding: 0.8rem; }
   .tg-widget .tg-seg-btn, .tg-widget .tg-btn { padding: 0.35rem 0.5rem; font-size: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tg-widget * { transition: none !important; }
+  .tg-widget * { transition: none !important; animation: none !important; }
 }
