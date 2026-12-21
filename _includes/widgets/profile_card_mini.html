@@ -36,13 +36,15 @@
                     </div>
                 </div>
 
-                <div class="row small">
-                    <div class="col text-center">
-                        <a href="mailto:{{ site.data.profile.email | encode_email }}">
-                            {{ site.data.profile.email | replace: "@", "(at)" }}
-                        </a>
-                    </div>
-                </div>
+		{% for addr in site.data.profile.email %}
+		<div class="row small">
+		    <div class="col text-center">
+			<a href="mailto:{{ addr | encode_email }}">
+			    {{ addr | replace: "@", "(at)" }}
+			</a>
+		    </div>
+		</div>
+		{% endfor %}
 
                 <div class="row pt-2">
                     <div class="col text-center h4">
