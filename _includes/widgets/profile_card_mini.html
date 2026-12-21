@@ -9,7 +9,8 @@
                         <div class="figure d-none d-md-block">
                             <img 
                                 id="portrait-mini"
-                                src="{{ site.data.profile.portrait_url | relative_url }}" 
+                                src="{{ site.data.profile.portrait_url | relative_url }}"
+                                alt="Portrait of {{ site.data.profile.primary_name }}"
                                 class="figure-img img-fluid" 
                                 data-toggle="tooltip" 
                                 data-placement="top" 
@@ -35,13 +36,15 @@
                     </div>
                 </div>
 
-                <div class="row small">
-                    <div class="col text-center">
-                        <a href="mailto:{{ site.data.profile.email | encode_email }}">
-                            {{ site.data.profile.email | replace: "@", "(at)" }}
-                        </a>
-                    </div>
-                </div>
+		{% for addr in site.data.profile.email %}
+		<div class="row small">
+		    <div class="col text-center">
+			<a href="mailto:{{ addr | encode_email }}">
+			    {{ addr | replace: "@", "(at)" }}
+			</a>
+		    </div>
+		</div>
+		{% endfor %}
 
                 <div class="row pt-2">
                     <div class="col text-center h4">
